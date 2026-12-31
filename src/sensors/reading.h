@@ -7,12 +7,18 @@
 struct SensorReading {
     HDC1080Reading hdc;
     SGP30Reading   sgp;
+    bool           sgpWarmedUp;
     uint16_t       fanRpm;
     bool           coverOpen;
+    bool           fanEnabled;
     uint8_t        fanSpeedPct;
     bool           uvcOn;
+    bool           uvcRequested;
     bool           ionizerOn;
+    bool           ionizerAvailable;
     ZPH02Reading   zph;
+    const char*    preset;
+    uint8_t        autoLevel;
 };
 
 struct SensorMeta {
@@ -65,13 +71,24 @@ static const SensorMeta SENSOR_DISCOVERY[] = {
     {
         "fan", "fan", "Air Purifier",
         "\"command_topic\":\"aura/command/fan_power\","
+        "\"state_topic\":\"aura/sensors\","
         "\"percentage_command_topic\":\"aura/command/fan_speed\","
         "\"percentage_state_topic\":\"aura/sensors\","
         "\"percentage_value_template\":\"{{value_json.fan_speed}}\","
         "\"state_value_template\":\"{{value_json.fan_state}}\","
         "\"payload_on\":\"ON\","
         "\"payload_off\":\"OFF\","
+        "\"preset_mode_command_topic\":\"aura/command/preset\","
+        "\"preset_mode_state_topic\":\"aura/sensors\","
+        "\"preset_mode_value_template\":\"{{value_json.preset}}\","
+        "\"preset_modes\":[\"Auto\",\"Quiet\",\"Regular\",\"Turbo\"],"
         "\"icon\":\"mdi:fan\""
+    },
+    {
+        "sensor", "auto_level", "Auto Level",
+        "\"icon\":\"mdi:fan-auto\","
+        "\"entity_category\":\"diagnostic\","
+        "\"value_template\":\"{{ ['Quiet','Regular','High','Turbo'][value_json.auto_level] }}\""
     },
     {
         "switch", "uvc", "UVC LED",
@@ -81,6 +98,12 @@ static const SensorMeta SENSOR_DISCOVERY[] = {
         "\"payload_on\":\"ON\","
         "\"payload_off\":\"OFF\","
         "\"icon\":\"mdi:led-outline\""
+    },
+    {
+        "binary_sensor", "uvc_active", "UVC Active",
+        "\"device_class\":\"running\","
+        "\"icon\":\"mdi:led-on\","
+        "\"value_template\":\"{% if value_json.uvc_active %}ON{% else %}OFF{% endif %}\""
     },
     {
         "switch", "ionizer", "Ionizer",

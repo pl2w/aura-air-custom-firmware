@@ -7,6 +7,7 @@ public:
     void init();
     void setSpeed(uint8_t pct);
     void setEnabled(bool enabled);
+    bool isEnabled() const;
     uint8_t getSpeed() const;
     uint16_t getRPM() const;
     void tick();

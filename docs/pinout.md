@@ -2,9 +2,9 @@
 | -------------------------- | ------ | ------------------------------------------------------ |
 | HDC1080 (Temp/Humidity)    | D0, D1 | I2C address 0x40                                       |
 | SGP30 (TVOC/eCO2)          | D0, D1 | I2C address 0x58 (shared bus)                          |
-| ZPH02 PM2.5                | D2, D3 | UART 9600 baud                                         |
+| ZPH02 PM2.5                | RX, TX | UART 9600 baud (Serial1), confirmed on hardware        |
 | ME2CO (Carbon Monoxide)    | A2     | Analog input                                           |
-| Ionizer (IS1-12D5-S1B)     | D2     | GPIO output, HIGH=on (shared with ZPH02 RX)            |
+| Ionizer (IS1-12D5-S1B)     | D2     | GPIO output, HIGH=on; probed at boot before driving it |
 | Fan (PB3N175B12H)          | 24     | PWM output, 0-80 (lower = faster)                      |
 | Fan FG (tachometer)        | 27     | Input, 2 pulses/rev, FALLING interrupt                 |
 | UVC LEDs                   | 25     | GPIO output, HIGH=on                                   |

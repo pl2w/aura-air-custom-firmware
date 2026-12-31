@@ -24,6 +24,10 @@ void Fan::setSpeed(uint8_t pct) {
     analogWrite(PIN_FAN_PWM, pwm);
 }
 
+bool Fan::isEnabled() const {
+    return _enabled;
+}
+
 uint8_t Fan::getSpeed() const {
     return _speedPct;
 }
